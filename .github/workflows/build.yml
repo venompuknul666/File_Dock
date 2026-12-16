@@ -22,8 +22,12 @@ jobs:
           test -f FileDock-fixed.zip
           unzip -q FileDock-fixed.zip -d extracted
           test -f extracted/FileDock/app/build.gradle.kts
-          cd extracted/FileDock
-          echo "PROJECT_DIR=$PWD" >> "$GITHUB_ENV"
+
+      - name: Fix ScrollView layout params
+        working-directory: extracted/FileDock
+        run: |
+          sed -i 's/ScrollView\.LayoutParams(/ViewGroup.LayoutParams(/' app/src/main/java/com/example/filedock/overlay/OverlayController.kt
+          grep -n 'ViewGroup.LayoutParams(' app/src/main/java/com/example/filedock/overlay/OverlayController.kt
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
