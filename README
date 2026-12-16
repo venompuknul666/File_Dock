@@ -1,0 +1,15 @@
+# FileDock
+
+Android application for convenient file management.
+
+## Project
+
+The project contains the Android application source code.
+
+## Build
+
+The APK can be built using the GitHub Actions workflow configured in this repository.
+
+## Status
+
+Development in progress.
